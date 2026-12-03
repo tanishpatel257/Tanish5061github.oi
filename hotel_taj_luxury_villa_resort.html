@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Taj Luxury Villa & Resort | Royal Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D1015',
+            ivory: '#FAF7F2',
+            champagne: '#F2ECE1',
+            gold: '#C5A059',
+            goldLight: '#DFC183',
+            emeraldRoyal: '#12352C',
+            charcoal: '#1A1E26'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #0D1015;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    @keyframes slowKenBurns {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .animate-ken-burns {
+      animation: slowKenBurns 26s ease-in-out infinite;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D1015;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 4px;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[100] hidden max-w-sm bg-obsidian text-ivory border border-gold/50 px-5 py-4 rounded-xl shadow-2xl transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-gold shrink-0"></span>
+      <div>
+        <p id="toastTitle" class="font-editorial text-lg font-semibold text-gold leading-tight">Notification</p>
+        <p id="toastMsg" class="text-xs text-ivory/85 mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. STICKY LUXURY HEADER -->
+  <header id="mainHeader" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 bg-obsidian/80 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Crest & Title -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-gold/70 flex items-center justify-center bg-obsidian/90 text-gold font-editorial text-xl font-bold tracking-wider group-hover:bg-gold group-hover:text-obsidian transition-colors">
+          T
+        </div>
+        <div>
+          <span class="block font-editorial text-xl sm:text-2xl font-semibold tracking-[0.22em] text-ivory leading-none">HOTEL TAJ</span>
+          <span class="block text-[9px] sm:text-[10px] tracking-[0.32em] text-gold uppercase mt-1">Luxury Villa & Resort</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-ivory/85">
+        <a href="#villas" class="hover:text-gold transition-colors">Villas & Suites</a>
+        <a href="#dining" class="hover:text-gold transition-colors">Dining</a>
+        <a href="#wellness" class="hover:text-gold transition-colors">Wellness & Spa</a>
+        <a href="#experiences" class="hover:text-gold transition-colors">Experiences</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+      </nav>
+
+      <!-- Actions: Currency Toggle & Reserve Stay -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Live Currency Switcher -->
+        <div class="flex items-center bg-charcoal/90 border border-gold/30 rounded-full p-0.5 text-xs">
+          <button id="btnINR" onclick="setCurrency('INR')" class="px-2.5 py-1 rounded-full font-medium transition-all bg-gold text-obsidian">
+            INR ₹
+          </button>
+          <button id="btnUSD" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-full font-medium transition-all text-ivory/80 hover:text-ivory">
+            USD $
+          </button>
+        </div>
+
+        <button onclick="openReservationDrawer()" class="bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-[0.16em] px-4 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all shadow-lg hover:shadow-gold/25">
+          Reserve Stay
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open Navigation" class="lg:hidden text-ivory p-2 rounded-lg border border-gold/30 hover:border-gold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-obsidian border-b border-gold/20 px-6 py-5 space-y-4">
+      <a href="#villas" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory/90 hover:text-gold">Villas & Suites</a>
+      <a href="#dining" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory/90 hover:text-gold">Dining</a>
+      <a href="#wellness" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory/90 hover:text-gold">Wellness & Spa</a>
+      <a href="#experiences" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory/90 hover:text-gold">Experiences</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory/90 hover:text-gold">Gallery</a>
+    </div>
+  </header>
+
+  <!-- 2. FULL-BLEED PHOTOGRAPHIC HERO & FLOATING BOOKING BAR -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-obsidian">
+    <!-- Real High-Resolution Palace & Infinity Pool Hero Photograph -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2200&q=85"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2200&q=85';"
+        alt="Hotel Taj Luxury Villa & Resort Sunset Infinity Pool & Royal Courtyard"
+        class="w-full h-full object-cover object-center animate-ken-burns opacity-75"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/45 to-obsidian"></div>
+    </div>
+
+    <!-- Hero Editorial Copy -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center my-auto pt-8 pb-12">
+      <p class="inline-block text-gold text-xs sm:text-sm uppercase tracking-[0.35em] mb-5 border-b border-gold/40 pb-2">
+        Udaipur &bull; Lake Pichola Heritage Sanctuary
+      </p>
+      <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-medium text-ivory leading-[1.08] tracking-tight">
+        Timeless Royal Grandeur,<br />
+        <span class="italic text-goldLight">Reimagined by the Water</span>
+      </h1>
+      <p class="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-ivory/85 font-light leading-relaxed">
+        Discover secluded marble private pool villas, hand-carved sandstone courtyards, and bespoke 24-hour royal butler service overlooking serene palace waters.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="#villas" class="bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-full transition-all shadow-xl">
+          Explore Royal Villas
+        </a>
+        <button onclick="openDiningModal('Sheesh Mahal')" class="border border-ivory/40 hover:border-gold text-ivory hover:text-gold text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-full backdrop-blur-sm transition-all">
+          Culinary Reservations
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Interactive Booking Bar -->
+    <div class="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+      <div class="bg-obsidian/90 backdrop-blur-xl border border-gold/35 rounded-2xl p-4 sm:p-6 shadow-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div>
+            <label for="heroCheckIn" class="block text-[10px] uppercase tracking-[0.22em] text-gold mb-2">Check-In Date</label>
+            <input type="date" id="heroCheckIn" onchange="syncDatesFromHero()" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="heroCheckOut" class="block text-[10px] uppercase tracking-[0.22em] text-gold mb-2">Check-Out Date</label>
+            <input type="date" id="heroCheckOut" onchange="syncDatesFromHero()" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="heroGuests" class="block text-[10px] uppercase tracking-[0.22em] text-gold mb-2">Guests</label>
+            <select id="heroGuests" onchange="syncGuestsFromHero()" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold">
+              <option value="1">1 Royal Guest</option>
+              <option value="2" selected>2 Royal Guests</option>
+              <option value="3">3 Royal Guests</option>
+              <option value="4">4 Royal Guests</option>
+              <option value="5">5 Royal Guests</option>
+              <option value="6">6 Royal Guests</option>
+            </select>
+          </div>
+          <div>
+            <label for="heroCategory" class="block text-[10px] uppercase tracking-[0.22em] text-gold mb-2">Sanctuary Style</label>
+            <select id="heroCategory" class="w-full bg-charcoal border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold">
+              <option value="all">All Sanctuaries</option>
+              <option value="pool">Private Pool Villas</option>
+              <option value="heritage">Royal Heritage Suites</option>
+              <option value="lakefront">Lakefront Pavilions</option>
+            </select>
+          </div>
+          <div>
+            <button onclick="handleHeroSearch()" class="w-full bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-[0.18em] py-3.5 px-5 rounded-xl transition-all shadow-lg">
+              Check Availability
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VILLAS & ROYAL SUITES COLLECTION -->
+  <section id="villas" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Private Sanctuaries</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-obsidian mt-3">
+          Villas & Royal Heritage Suites
+        </h2>
+        <p class="text-sm sm:text-base text-obsidian/70 mt-4 leading-relaxed">
+          Every sanctuary at Hotel Taj blends centuries-old Rajasthani craftsmanship with heated private infinity pools, hand-loomed silk draperies, and dedicated Khidmatgar butler hospitality.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-10 reveal" id="villaFilterPills">
+        <button onclick="filterVillas('all')" data-filter="all" class="villa-pill px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-obsidian text-gold border border-obsidian">
+          All Sanctuaries
+        </button>
+        <button onclick="filterVillas('pool')" data-filter="pool" class="villa-pill px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-champagne text-obsidian/80 hover:border-gold border border-gold/25">
+          Private Pool Villas
+        </button>
+        <button onclick="filterVillas('heritage')" data-filter="heritage" class="villa-pill px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-champagne text-obsidian/80 hover:border-gold border border-gold/25">
+          Royal Heritage Suites
+        </button>
+        <button onclick="filterVillas('lakefront')" data-filter="lakefront" class="villa-pill px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-champagne text-obsidian/80 hover:border-gold border border-gold/25">
+          Lakefront Pavilions
+        </button>
+      </div>
+
+      <!-- Villa Cards Grid -->
+      <div id="villasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+        <!-- Populated dynamically via JS with real high-res photography -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ROYAL DINING & CULINARY EXPERIENCES -->
+  <section id="dining" class="py-24 bg-obsidian text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div>
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Gastronomy & Royal Cellars</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ivory mt-3">
+            Culinary Journeys of the Palace
+          </h2>
+        </div>
+        <p class="text-sm text-ivory/75 max-w-md leading-relaxed">
+          From heirloom recipes preserved in royal palace kitchens to candlelit lakefront champagne pavilions, savor artistry on every plate.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-14">
+        <!-- Venue 1: Sheesh Mahal -->
+        <article class="bg-charcoal rounded-2xl overflow-hidden border border-gold/20 flex flex-col justify-between group reveal">
+          <div>
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85';"
+                alt="Sheesh Mahal Royal Indian Fine Dining"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <span class="absolute top-4 left-4 bg-obsidian/85 backdrop-blur-md text-gold text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-gold/40">
+                Royal Indian Tasting Menu
+              </span>
+            </div>
+            <div class="p-7">
+              <div class="flex items-center justify-between text-xs text-gold/90 uppercase tracking-widest">
+                <span>7:00 PM – 11:30 PM</span>
+                <span>Smart Royal Attire</span>
+              </div>
+              <h3 class="font-editorial text-3xl text-ivory mt-2">Sheesh Mahal</h3>
+              <p class="text-sm text-ivory/75 mt-3 leading-relaxed">
+                Dine beneath hand-cut mirror mosaics and silver candelabras. Chef Vikramaditya presents a nine-course ceremonial feast celebrating royal Mewar and Awadhi heritage.
+              </p>
+            </div>
+          </div>
+          <div class="px-7 pb-7">
+            <button onclick="openDiningModal('Sheesh Mahal')" class="w-full py-3 rounded-xl border border-gold text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition-all">
+              Reserve a Table
+            </button>
+          </div>
+        </article>
+
+        <!-- Venue 2: Saffron & Salt -->
+        <article class="bg-charcoal rounded-2xl overflow-hidden border border-gold/20 flex flex-col justify-between group reveal">
+          <div>
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1200&q=85';"
+                alt="Saffron & Salt Coastal & Mediterranean Grill"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <span class="absolute top-4 left-4 bg-obsidian/85 backdrop-blur-md text-gold text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-gold/40">
+                Coastal & Mediterranean Grill
+              </span>
+            </div>
+            <div class="p-7">
+              <div class="flex items-center justify-between text-xs text-gold/90 uppercase tracking-widest">
+                <span>12:30 PM – 10:30 PM</span>
+                <span>Waterfront Terrace</span>
+              </div>
+              <h3 class="font-editorial text-3xl text-ivory mt-2">Saffron & Salt</h3>
+              <p class="text-sm text-ivory/75 mt-3 leading-relaxed">
+                Open-flame coastal seafood, organic heirloom harvests from our palace gardens, and artisanal saffron infusions served on an open marble terrace above the lagoon.
+              </p>
+            </div>
+          </div>
+          <div class="px-7 pb-7">
+            <button onclick="openDiningModal('Saffron & Salt')" class="w-full py-3 rounded-xl border border-gold text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition-all">
+              Reserve a Table
+            </button>
+          </div>
+        </article>
+
+        <!-- Venue 3: The Amber Verandah -->
+        <article class="bg-charcoal rounded-2xl overflow-hidden border border-gold/20 flex flex-col justify-between group reveal">
+          <div>
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85';"
+                alt="The Amber Verandah Sunset High Tea & Champagne"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <span class="absolute top-4 left-4 bg-obsidian/85 backdrop-blur-md text-gold text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-gold/40">
+                Sunset High Tea & Champagne
+              </span>
+            </div>
+            <div class="p-7">
+              <div class="flex items-center justify-between text-xs text-gold/90 uppercase tracking-widest">
+                <span>4:00 PM – 12:00 AM</span>
+                <span>Live Sarangi Recital</span>
+              </div>
+              <h3 class="font-editorial text-3xl text-ivory mt-2">The Amber Verandah</h3>
+              <p class="text-sm text-ivory/75 mt-3 leading-relaxed">
+                Single-estate Darjeeling first-flush teas, gold-dusted petit fours, and vintage prestige cuvées served as golden hour paints the Aravalli hills.
+              </p>
+            </div>
+          </div>
+          <div class="px-7 pb-7">
+            <button onclick="openDiningModal('The Amber Verandah')" class="w-full py-3 rounded-xl border border-gold text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition-all">
+              Reserve a Table
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. JIVA ROYAL WELLNESS & AYURVEDA SANCTUARY -->
+  <section id="wellness" class="py-24 bg-champagne">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Real Luxury Spa & Thermal Pool Imagery -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl h-[440px]">
+            <img
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85';"
+              alt="Jiva Royal Wellness & Ayurveda Sanctuary Thermal Pavilion"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute bottom-5 left-5 right-5 bg-obsidian/85 backdrop-blur-md border border-gold/30 rounded-xl p-4 text-ivory flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.22em] text-gold">Holistic Heritage</p>
+                <p class="font-editorial text-xl">Private Lotus Spa Pavilions</p>
+              </div>
+              <span class="text-xs text-ivory/80">9:00 AM – 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial & Interactive Ritual Booking -->
+        <div class="lg:col-span-6 reveal">
+          <span class="text-xs uppercase tracking-[0.3em] text-emeraldRoyal font-semibold">Jiva Royal Wellness</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-obsidian mt-3 leading-tight">
+            Sacred Ayurveda &<br />Thermal Bathing Rituals
+          </h2>
+          <p class="text-sm sm:text-base text-obsidian/75 mt-4 leading-relaxed">
+            Rooted in ancient Indian wellness wisdom, our lakeside wellness sanctuary offers personalized dosha consultations, rose-petal hydrotherapy, and 24-karat gold cellular rejuvenation.
+          </p>
+
+          <!-- Signature Treatments List -->
+          <div class="mt-8 space-y-4">
+            <div class="bg-ivory p-5 rounded-2xl border border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">Royal Saffron Abhyanga</h3>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-medium">90 Mins</span>
+                </div>
+                <p class="text-xs text-obsidian/70 mt-1">Warm Kashmiri saffron & sandalwood oil rhythmic full-body synchronization.</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                <span class="font-editorial text-xl font-bold text-obsidian spa-price" data-inr="18500">₹18,500</span>
+                <button onclick="bookSpaRitual('Royal Saffron Abhyanga', 18500)" class="px-4 py-2 rounded-full bg-obsidian hover:bg-emeraldRoyal text-ivory text-xs uppercase tracking-wider transition-colors">
+                  Book Ritual
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-ivory p-5 rounded-2xl border border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">24K Gold Leaf Radiance Facial</h3>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-medium">75 Mins</span>
+                </div>
+                <p class="text-xs text-obsidian/70 mt-1">Pure edible gold leaf infusion with rose quartz lymphatic sculpting.</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                <span class="font-editorial text-xl font-bold text-obsidian spa-price" data-inr="22000">₹22,000</span>
+                <button onclick="bookSpaRitual('24K Gold Leaf Radiance Facial', 22000)" class="px-4 py-2 rounded-full bg-obsidian hover:bg-emeraldRoyal text-ivory text-xs uppercase tracking-wider transition-colors">
+                  Book Ritual
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-ivory p-5 rounded-2xl border border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">Private Sunset Hammam & Rose Bath</h3>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-medium">120 Mins</span>
+                </div>
+                <p class="text-xs text-obsidian/70 mt-1">Heated marble steam ritual, mineral scrub, and candlelit copper tub soak.</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                <span class="font-editorial text-xl font-bold text-obsidian spa-price" data-inr="26000">₹26,000</span>
+                <button onclick="bookSpaRitual('Private Sunset Hammam & Rose Bath', 26000)" class="px-4 py-2 rounded-full bg-obsidian hover:bg-emeraldRoyal text-ivory text-xs uppercase tracking-wider transition-colors">
+                  Book Ritual
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESPOKE ROYAL EXPERIENCES STRIP -->
+  <section id="experiences" class="py-20 bg-emeraldRoyal text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Curated Moments</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl mt-2">Signature Palace Experiences</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+        <div class="rounded-2xl overflow-hidden bg-obsidian/40 border border-gold/25 reveal">
+          <img
+            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85';"
+            alt="Royal Sunset Wooden Barge Cruise"
+            class="w-full h-56 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="font-editorial text-2xl text-goldLight">Twilight Royal Barge Cruise</h3>
+            <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+              Glide across mirror-still waters aboard a hand-carved teak ceremonial boat with live flute music and chilled champagne.
+            </p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-obsidian/40 border border-gold/25 reveal">
+          <img
+            src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1000&q=85';"
+            alt="Private Heritage Courtyard Architecture Tour"
+            class="w-full h-56 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="font-editorial text-2xl text-goldLight">Royal Historian Heritage Walk</h3>
+            <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+              Explore hidden marble colonnades, frescoed domes, and private royal armory archives with our resident palace historian.
+            </p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-obsidian/40 border border-gold/25 reveal">
+          <img
+            src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85';"
+            alt="Candlelit Floating Courtyard Pavilion Dinner"
+            class="w-full h-56 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="font-editorial text-2xl text-goldLight">Starlit Pavilion Private Dining</h3>
+            <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+              An exclusive flower-strewn marble pavilion illuminated by 500 brass diyas with a personal chef and sommelier.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CURATED PHOTO GALLERY WITH LIGHTBOX -->
+  <section id="gallery" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Visual Anthology</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-obsidian mt-3">
+          Life at Hotel Taj
+        </h2>
+      </div>
+
+      <!-- Gallery Filter Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-8 reveal">
+        <button onclick="filterGallery('all')" data-gfilter="all" class="gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-obsidian text-gold border border-obsidian">
+          All
+        </button>
+        <button onclick="filterGallery('architecture')" data-gfilter="architecture" class="gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-champagne text-obsidian/80 border border-gold/25">
+          Architecture & Courtyards
+        </button>
+        <button onclick="filterGallery('villas')" data-gfilter="villas" class="gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-champagne text-obsidian/80 border border-gold/25">
+          Villas & Suites
+        </button>
+        <button onclick="filterGallery('pools')" data-gfilter="pools" class="gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-champagne text-obsidian/80 border border-gold/25">
+          Infinity Pools
+        </button>
+        <button onclick="filterGallery('dining')" data-gfilter="dining" class="gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-champagne text-obsidian/80 border border-gold/25">
+          Fine Dining
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. EDITORIAL GUEST REVIEWS -->
+  <section class="py-20 bg-champagne border-t border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-semibold">Guest Chronicles</span>
+        <h2 class="font-editorial text-4xl font-semibold text-obsidian mt-2">
+          Words from Distinguished Patrons
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+        <div class="bg-ivory p-8 rounded-2xl border border-gold/25 shadow-sm reveal">
+          <div class="text-gold text-sm tracking-widest mb-4">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="font-editorial text-xl italic text-obsidian leading-relaxed">
+            “Waking up in the Maharaja Lakefront Pool Villa as rose petals drifted across our private infinity pool felt like stepping into a living royal painting.”
+          </p>
+          <div class="mt-6 pt-4 border-t border-gold/20">
+            <p class="text-xs font-semibold uppercase tracking-widest text-obsidian">Lady Eleanor Vance</p>
+            <p class="text-[11px] text-obsidian/60 mt-0.5">London, United Kingdom &bull; Verified Stay</p>
+          </div>
+        </div>
+
+        <div class="bg-ivory p-8 rounded-2xl border border-gold/25 shadow-sm reveal">
+          <div class="text-gold text-sm tracking-widest mb-4">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="font-editorial text-xl italic text-obsidian leading-relaxed">
+            “The nine-course tasting menu at Sheesh Mahal and our private butler’s effortless anticipation of every wish set an unmatched benchmark in global hospitality.”
+          </p>
+          <div class="mt-6 pt-4 border-t border-gold/20">
+            <p class="text-xs font-semibold uppercase tracking-widest text-obsidian">Aarav & Meera Singhania</p>
+            <p class="text-[11px] text-obsidian/60 mt-0.5">Mumbai, India &bull; Verified Stay</p>
+          </div>
+        </div>
+
+        <div class="bg-ivory p-8 rounded-2xl border border-gold/25 shadow-sm reveal">
+          <div class="text-gold text-sm tracking-widest mb-4">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="font-editorial text-xl italic text-obsidian leading-relaxed">
+            “From our Rolls-Royce arrival to the Royal Saffron Abhyanga at Jiva Spa, Hotel Taj Luxury Villa & Resort is pure architectural and sensory poetry.”
+          </p>
+          <div class="mt-6 pt-4 border-t border-gold/20">
+            <p class="text-xs font-semibold uppercase tracking-widest text-obsidian">Julian & Claire Beaumont</p>
+            <p class="text-[11px] text-obsidian/60 mt-0.5">Geneva, Switzerland &bull; Verified Stay</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUXURY FOOTER -->
+  <footer class="bg-obsidian text-ivory pt-20 pb-12 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-gold/20">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center text-gold font-editorial text-xl font-bold">
+              T
+            </div>
+            <div>
+              <span class="block font-editorial text-2xl tracking-[0.2em] text-ivory leading-none">HOTEL TAJ</span>
+              <span class="block text-[9px] tracking-[0.3em] text-gold uppercase mt-1">Luxury Villa & Resort</span>
+            </div>
+          </div>
+          <p class="text-xs text-ivory/70 mt-5 leading-relaxed">
+            An iconic waterfront sanctuary of private marble pool villas, heritage courtyards, and bespoke royal hospitality in the heart of Rajasthan.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-4">Palace Address</h4>
+          <p class="text-xs text-ivory/80 leading-relaxed">
+            Pichola Royal Promenade, Lakefront Enclave<br />
+            Udaipur, Rajasthan 313001, India
+          </p>
+          <p class="text-xs text-gold mt-3">+91 (294) 243-9900</p>
+          <p class="text-xs text-ivory/75 mt-1">concierge@hoteltajvillas.com</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-4">Sanctuary Links</h4>
+          <ul class="space-y-2.5 text-xs text-ivory/75">
+            <li><a href="#villas" class="hover:text-gold transition-colors">Private Pool Villas</a></li>
+            <li><a href="#dining" class="hover:text-gold transition-colors">Sheesh Mahal Fine Dining</a></li>
+            <li><a href="#wellness" class="hover:text-gold transition-colors">Jiva Ayurveda Sanctuary</a></li>
+            <li><a href="#gallery" class="hover:text-gold transition-colors">Architectural Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-4">The Royal Dispatch</h4>
+          <p class="text-xs text-ivory/70 leading-relaxed mb-4">
+            Receive private invitations to seasonal palace soirées and privileged villa residencies.
+          </p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input type="email" required placeholder="Your email address" class="w-full bg-charcoal border border-gold/30 rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-gold" />
+            <button type="submit" class="bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shrink-0 transition-colors">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-ivory/50 gap-4">
+        <p>&copy; 2026 Hotel Taj Luxury Villa & Resort. All Rights Reserved.</p>
+        <p>Private Helipad &bull; Rolls-Royce Chauffeur Fleet &bull; 24-Hour Royal Butler Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- VILLA DETAIL SPECIFICATION MODAL -->
+  <!-- ========================================================= -->
+  <div id="villaModal" class="fixed inset-0 z-[70] hidden bg-obsidian/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-ivory text-obsidian max-w-4xl w-full rounded-3xl overflow-hidden shadow-2xl border border-gold/40 my-auto">
+      <div class="relative h-72 sm:h-96 bg-obsidian">
+        <img id="modalMainImg" src="" alt="Villa Showcase" class="w-full h-full object-cover transition-all duration-500" />
+        <button onclick="closeVillaModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-obsidian/80 text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
+          &#10005;
+        </button>
+        <span id="modalBadge" class="absolute top-4 left-4 bg-obsidian/85 text-gold text-[10px] uppercase tracking-[0.22em] px-4 py-1.5 rounded-full border border-gold/40"></span>
+        <!-- Interactive Photo Switcher Thumbnails -->
+        <div id="modalThumbs" class="absolute bottom-4 left-4 right-4 flex gap-3 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold/25 pb-5">
+          <div>
+            <h3 id="modalTitle" class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian"></h3>
+            <p id="modalSpecs" class="text-xs uppercase tracking-[0.18em] text-emeraldRoyal font-medium mt-1"></p>
+          </div>
+          <div class="sm:text-right">
+            <span class="block text-[10px] uppercase tracking-widest text-obsidian/60">Nightly Tariff</span>
+            <span id="modalPrice" class="font-editorial text-3xl font-bold text-obsidian"></span>
+          </div>
+        </div>
+
+        <p id="modalDesc" class="text-sm text-obsidian/80 mt-5 leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+          <div class="bg-champagne p-4 rounded-2xl">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-obsidian font-semibold mb-2.5">Architectural Highlights</h4>
+            <ul id="modalHighlights" class="space-y-1.5 text-xs text-obsidian/80"></ul>
+          </div>
+          <div class="bg-champagne p-4 rounded-2xl">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-obsidian font-semibold mb-2.5">Complimentary Royal Inclusions</h4>
+            <ul id="modalInclusions" class="space-y-1.5 text-xs text-obsidian/80"></ul>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-end gap-3">
+          <button onclick="closeVillaModal()" class="px-6 py-3 rounded-full border border-obsidian/25 text-xs uppercase tracking-widest hover:border-obsidian transition-colors">
+            Close
+          </button>
+          <button id="modalBookBtn" class="px-8 py-3 rounded-full bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-[0.18em] shadow-lg transition-all">
+            Select Villa for Stay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DINING RESERVATION MODAL -->
+  <!-- ========================================================= -->
+  <div id="diningModal" class="fixed inset-0 z-[75] hidden bg-obsidian/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-ivory text-obsidian max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gold/25 pb-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold">Royal Table Concierge</span>
+          <h3 class="font-editorial text-3xl font-semibold text-obsidian mt-1">Reserve a Table</h3>
+        </div>
+        <button onclick="closeDiningModal()" class="w-9 h-9 rounded-full bg-champagne hover:bg-gold text-obsidian flex items-center justify-center">&#10005;</button>
+      </div>
+
+      <form onsubmit="submitDiningForm(event)" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/70 mb-1.5">Culinary Venue</label>
+          <select id="diningVenueSelect" class="w-full bg-champagne border border-gold/30 rounded-xl px-4 py-2.5 text-sm text-obsidian focus:outline-none focus:border-gold">
+            <option value="Sheesh Mahal">Sheesh Mahal (Royal Indian Tasting Menu)</option>
+            <option value="Saffron & Salt">Saffron & Salt (Coastal & Mediterranean Grill)</option>
+            <option value="The Amber Verandah">The Amber Verandah (Sunset High Tea & Champagne)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/70 mb-1.5">Preferred Date</label>
+            <input type="date" id="diningDate" required class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-obsidian focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/70 mb-1.5">Seating Time</label>
+            <select id="diningTime" class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-obsidian focus:outline-none focus:border-gold">
+              <option>4:30 PM (Sunset High Tea)</option>
+              <option>7:30 PM (First Seating)</option>
+              <option selected>8:30 PM (Candlelight Seating)</option>
+              <option>9:45 PM (Late Palace Seating)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/70 mb-1.5">Party Size</label>
+            <select id="diningGuests" class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-obsidian focus:outline-none focus:border-gold">
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>8 Guests (Private Alcove)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/70 mb-1.5">Guest Name</label>
+            <input type="text" id="diningGuestName" required placeholder="Full Name" class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-obsidian focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-obsidian hover:bg-emeraldRoyal text-gold font-semibold text-xs uppercase tracking-[0.2em] py-3.5 rounded-xl transition-colors mt-2">
+          Confirm Table Reservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <!-- ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-[80] hidden bg-obsidian/95 backdrop-blur-lg flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute top-6 right-6 w-11 h-11 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center text-lg">
+      &#10005;
+    </button>
+    <button onclick="navigateLightbox(-1)" aria-label="Previous Photo" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full border border-gold/40 bg-obsidian/70 text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center text-xl">
+      &#8249;
+    </button>
+    <div class="max-w-5xl w-full text-center">
+      <img id="lightboxImg" src="" alt="Gallery Enlarged" class="max-h-[78vh] mx-auto rounded-2xl object-contain border border-gold/30 shadow-2xl" />
+      <p id="lightboxCaption" class="font-editorial text-2xl text-ivory mt-4"></p>
+      <p id="lightboxCategory" class="text-[11px] uppercase tracking-[0.25em] text-gold mt-1"></p>
+    </div>
+    <button onclick="navigateLightbox(1)" aria-label="Next Photo" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full border border-gold/40 bg-obsidian/70 text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center text-xl">
+      &#8250;
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 7. SLIDE-OVER RESERVATION & CONCIERGE DRAWER -->
+  <!-- ========================================================= -->
+  <div id="reservationDrawerBackdrop" onclick="closeReservationDrawer()" class="fixed inset-0 z-[85] hidden bg-obsidian/75 backdrop-blur-sm transition-opacity"></div>
+  <aside id="reservationDrawer" class="fixed top-0 right-0 bottom-0 z-[90] w-full max-w-lg bg-ivory text-obsidian shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-gold/35">
+    <!-- Drawer Header -->
+    <div class="p-6 bg-obsidian text-ivory flex items-center justify-between border-b border-gold/30">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.25em] text-gold">Royal Concierge Desk</span>
+        <h3 class="font-editorial text-2xl sm:text-3xl">Your Palace Reservation</h3>
+      </div>
+      <button onclick="closeReservationDrawer()" aria-label="Close Drawer" class="w-9 h-9 rounded-full border border-gold/40 text-ivory hover:bg-gold hover:text-obsidian flex items-center justify-center">
+        &#10005;
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div id="drawerBody" class="p-6 overflow-y-auto flex-1 space-y-6">
+      <!-- Selected Villa Card -->
+      <div class="bg-champagne rounded-2xl p-4 border border-gold/30 flex gap-4 items-center">
+        <img id="drawerVillaImg" src="" alt="Selected Villa" class="w-24 h-24 rounded-xl object-cover shrink-0 border border-gold/30" />
+        <div class="flex-1 min-w-0">
+          <span class="text-[10px] uppercase tracking-widest text-emeraldRoyal font-semibold">Selected Sanctuary</span>
+          <h4 id="drawerVillaName" class="font-editorial text-xl font-semibold text-obsidian truncate"></h4>
+          <p id="drawerVillaRate" class="text-xs text-obsidian/75 mt-0.5"></p>
+          <select id="drawerVillaSelect" onchange="changeDrawerVilla(this.value)" class="mt-2 w-full bg-ivory border border-gold/30 rounded-lg px-2.5 py-1 text-xs text-obsidian">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Dates & Guests Controls -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[10px] uppercase tracking-widest text-obsidian/70 mb-1">Check-In</label>
+          <input type="date" id="drawerCheckIn" onchange="recalculateBooking()" class="w-full bg-champagne border border-gold/30 rounded-xl px-3 py-2 text-xs text-obsidian" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-widest text-obsidian/70 mb-1">Check-Out</label>
+          <input type="date" id="drawerCheckOut" onchange="recalculateBooking()" class="w-full bg-champagne border border-gold/30 rounded-xl px-3 py-2 text-xs text-obsidian" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between bg-champagne/70 px-4 py-2.5 rounded-xl border border-gold/20 text-xs">
+        <span>Duration: <strong id="drawerNightsText">3 Nights</strong></span>
+        <div class="flex items-center gap-2">
+          <label for="drawerGuests">Guests:</label>
+          <select id="drawerGuests" class="bg-ivory border border-gold/30 rounded-lg px-2 py-1 text-xs">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bespoke Royal Add-Ons -->
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-obsidian font-semibold mb-3">Bespoke Royal Enhancements</h4>
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-champagne/60 border border-gold/25 cursor-pointer hover:border-gold">
+            <input type="checkbox" id="addonRollsRoyce" onchange="recalculateBooking()" class="mt-1 accent-obsidian" />
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-medium text-obsidian">
+                <span>Chauffeur Rolls-Royce Airport Transfer</span>
+                <span class="addon-price" data-inr="25000">₹25,000</span>
+              </div>
+              <p class="text-[11px] text-obsidian/65 mt-0.5">Private Phantom arrival with chilled champagne & floral welcome.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-champagne/60 border border-gold/25 cursor-pointer hover:border-gold">
+            <input type="checkbox" id="addonCouplesSpa" onchange="recalculateBooking()" class="mt-1 accent-obsidian" />
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-medium text-obsidian">
+                <span>Couples Royal Spa Ritual (Jiva)</span>
+                <span class="addon-price" data-inr="34000">₹34,000</span>
+              </div>
+              <p class="text-[11px] text-obsidian/65 mt-0.5">120-minute private pavilion saffron massage & rose hydrotherapy.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-champagne/60 border border-gold/25 cursor-pointer hover:border-gold">
+            <input type="checkbox" id="addonCourtyardDinner" onchange="recalculateBooking()" class="mt-1 accent-obsidian" />
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-medium text-obsidian">
+                <span>Private Candlelit Courtyard Dinner</span>
+                <span class="addon-price" data-inr="28000">₹28,000</span>
+              </div>
+              <p class="text-[11px] text-obsidian/65 mt-0.5">5-course royal tasting menu served beside your private villa pool.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Itemized Tariff Summary -->
+      <div class="bg-obsidian text-ivory rounded-2xl p-5 space-y-2.5 text-xs border border-gold/35">
+        <div class="flex justify-between text-ivory/80">
+          <span id="summaryVillaLine">Villa Tariff (3 Nights)</span>
+          <span id="summaryVillaTotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-ivory/80">
+          <span>Bespoke Royal Add-Ons</span>
+          <span id="summaryAddonsTotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-ivory/80">
+          <span>Luxury Hospitality Taxes (18% GST)</span>
+          <span id="summaryTaxTotal">₹0</span>
+        </div>
+        <div class="pt-3 border-t border-gold/30 flex justify-between items-baseline">
+          <span class="uppercase tracking-[0.2em] text-gold font-semibold">Grand Total</span>
+          <span id="summaryGrandTotal" class="font-editorial text-2xl sm:text-3xl text-goldLight font-semibold">₹0</span>
+        </div>
+      </div>
+
+      <!-- Guest Details Form -->
+      <form id="bookingForm" onsubmit="confirmReservation(event)" class="space-y-3">
+        <h4 class="text-xs uppercase tracking-[0.2em] text-obsidian font-semibold">Primary Guest Details</h4>
+        <input type="text" id="guestFullName" required placeholder="Full Name (e.g., Maharaja Devraj Singh)" class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-gold" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="email" id="guestEmail" required placeholder="Email Address" class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-gold" />
+          <input type="tel" id="guestPhone" required placeholder="Phone / WhatsApp" class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-gold" />
+        </div>
+        <textarea id="guestNotes" rows="2" placeholder="Special preferences (pillow menu, dietary notes, arrival flight)..." class="w-full bg-champagne border border-gold/30 rounded-xl px-3.5 py-2 text-xs text-obsidian focus:outline-none focus:border-gold"></textarea>
+        <button type="submit" class="w-full bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs uppercase tracking-[0.2em] py-4 rounded-xl shadow-lg transition-all">
+          Confirm Royal Reservation
+        </button>
+      </form>
+
+      <!-- Booking Confirmation State (Hidden until submitted) -->
+      <div id="bookingConfirmation" class="hidden bg-emeraldRoyal text-ivory rounded-2xl p-6 border border-gold/50 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-gold text-obsidian font-bold flex items-center justify-center mx-auto text-xl">
+          &#10003;
+        </div>
+        <span class="block text-[10px] uppercase tracking-[0.3em] text-gold">Royal Residency Confirmed</span>
+        <h4 class="font-editorial text-3xl text-ivory">We Await Your Arrival</h4>
+        <div class="bg-obsidian/60 border border-gold/40 rounded-xl py-3 px-4">
+          <span class="block text-[10px] uppercase tracking-widest text-ivory/70">Confirmation Reference</span>
+          <span id="confirmationCode" class="font-editorial text-2xl text-gold font-bold tracking-wider">TAJ-RES-2026</span>
+        </div>
+        <p id="confirmationSummary" class="text-xs text-ivory/85 leading-relaxed"></p>
+        <button onclick="resetBookingForm()" class="px-6 py-2.5 rounded-full border border-gold text-gold hover:bg-gold hover:text-obsidian text-xs uppercase tracking-widest transition-colors">
+          Modify or Book Another Villa
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // Exchange Rate: 1 USD = 84 INR
+    const USD_RATE = 84;
+    let currentCurrency = 'INR';
+
+    // Real High-Resolution Luxury Photography Dataset for the 6 Royal Villas
+    const VILLAS = [
+      {
+        id: 'maharaja-lakefront',
+        name: 'Maharaja Lakefront Pool Villa',
+        category: 'pool',
+        badge: 'Private Infinity Pool',
+        area: '3,200 sq. ft.',
+        guests: 'Up to 4 Guests',
+        rateINR: 145000,
+        images: [
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85',
+        amenities: ['45-ft Heated Infinity Pool', '24-Hr Royal Butler', 'Lake Pichola Sunset Deck'],
+        description: 'Commanding uninterrupted panoramas of Lake Pichola, this palatial sanctuary features hand-carved Makrana marble colonnades, a temperature-controlled infinity edge pool, and a private sunset dining pavilion.',
+        highlights: ['Makrana white marble sunken soaking tub', 'Private lakeside jetty for royal barge boarding', 'Hand-painted gold-leaf ceiling frescoes'],
+        inclusions: ['Dedicated 24-hour Khidmatgar butler', 'Champagne breakfast in-villa or at Saffron & Salt', 'Complimentary sunset high tea at The Amber Verandah']
+      },
+      {
+        id: 'kohinoor-heritage',
+        name: 'Kohinoor Royal Heritage Suite',
+        category: 'heritage',
+        badge: '24-Hr Royal Butler',
+        area: '2,450 sq. ft.',
+        guests: 'Up to 3 Guests',
+        rateINR: 110000,
+        images: [
+          'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1400&q=85'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85',
+        amenities: ['Antique Mirror Work Alcove', 'Private Courtyard Jharokha', 'Bespoke Silk Draperies'],
+        description: 'Inspired by 18th-century royal chambers, the Kohinoor Suite showcases museum-grade Thikri mirror artistry, carved sandstone arches, and a tranquil lotus courtyard.',
+        highlights: ['Original Rajasthani sandstone Jharokha balconies', 'Custom four-poster canopy bed with Mulmul linens', 'Private library and antique writing desk'],
+        inclusions: ['24-hour royal butler & unpacking service', 'Private palace heritage walk with resident historian', 'Evening turndown with Kashmiri saffron milk']
+      },
+      {
+        id: 'aravalli-cliffside',
+        name: 'Aravalli Cliffside Infinity Villa',
+        category: 'pool',
+        badge: 'Panoramic Ridge Pool',
+        area: '2,900 sq. ft.',
+        guests: 'Up to 4 Guests',
+        rateINR: 132000,
+        images: [
+          'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+        amenities: ['Cantilevered Infinity Pool', 'Outdoor Rain Shower', 'Private Firepit Lounge'],
+        description: 'Elevated along the ancient Aravalli ridge, this architectural sanctuary pairs dramatic stone walls with glass pavilions opening onto a cantilevered infinity pool.',
+        highlights: ['360-degree views of Aravalli hills & palace domes', 'Outdoor cedar & copper rain shower courtyard', 'Sunken starlight firepit terrace'],
+        inclusions: ['Dedicated 24-hour royal butler', 'Daily sunrise yoga session on private deck', 'Chauffeured luxury sedan airport transfers']
+      },
+      {
+        id: 'nizam-courtyard',
+        name: 'Nizam Courtyard Garden Pavilion',
+        category: 'heritage',
+        badge: 'Private Fragrant Garden',
+        area: '1,850 sq. ft.',
+        guests: 'Up to 2 Guests',
+        rateINR: 88000,
+        images: [
+          'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85',
+        amenities: ['Walled Jasmine Courtyard', 'Marble Plunge Pool', 'Daybed Verandah'],
+        description: 'Secluded behind carved teak doors, the Nizam Pavilion envelops couples in a private walled garden scented with night-blooming jasmine and trickling marble fountains.',
+        highlights: ['Private walled Mughal charbagh garden', 'Heated marble courtyard plunge pool', 'Hand-knotted Jaipur silk carpets'],
+        inclusions: ['24-hour personal butler', 'Daily gourmet breakfast & evening cocktails', 'Aromatherapy bath menu prepared every evening']
+      },
+      {
+        id: 'taj-imperial-estate',
+        name: 'Taj Imperial Presidential Estate',
+        category: 'pool',
+        badge: '2-Bedroom Royal Residence',
+        area: '5,400 sq. ft.',
+        guests: 'Up to 6 Guests',
+        rateINR: 265000,
+        images: [
+          'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85',
+        amenities: ['60-ft Lap Pool & Jacuzzi', 'Private Spa Treatment Suite', 'Formal Dining Salon'],
+        description: 'Our crown jewel two-bedroom royal estate features a grand reception salon, private Ayurveda treatment room, personal dining conservatory, and sprawling waterfront pool deck.',
+        highlights: ['Two master royal suites with dressing salons', 'In-villa private spa suite & steam chamber', 'Dedicated private chef & dual butler team'],
+        inclusions: ['Round-trip Rolls-Royce Phantom airport transfers', 'Private twilight lake cruise on royal wooden barge', 'Complimentary 60-minute massage for two guests']
+      },
+      {
+        id: 'lotus-lagoon-overwater',
+        name: 'Lotus Lagoon Overwater Villa',
+        category: 'lakefront',
+        badge: 'Direct Lagoon Access',
+        area: '2,100 sq. ft.',
+        guests: 'Up to 3 Guests',
+        rateINR: 118000,
+        images: [
+          'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1400&q=85'
+        ],
+        fallback: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85',
+        amenities: ['Overwater Sun Deck', 'Copper Soaking Tub', 'Private Butler Pantry'],
+        description: 'Poised gracefully above tranquil lotus-filled waters, this serene pavilion features floor-to-ceiling teak glass doors and an overwater sun terrace.',
+        highlights: ['Cantilevered teak deck directly over lotus lagoon', 'Hand-hammered copper tub facing the water', 'Custom acoustic sound system & telescope'],
+        inclusions: ['24-hour royal butler service', 'Daily breakfast served on your overwater deck', 'Complimentary evening aperitifs & canapés']
+      }
+    ];
+
+    // Real High-Resolution Gallery Dataset
+    const GALLERY_ITEMS = [
+      {
+        category: 'architecture',
+        label: 'Architecture & Courtyards',
+        caption: 'Grand Sandstone Colonnades at Golden Hour',
+        src: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'pools',
+        label: 'Infinity Pools',
+        caption: 'Maharaja Lakefront Heated Infinity Pool',
+        src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'villas',
+        label: 'Villas & Suites',
+        caption: 'Kohinoor Royal Heritage Master Chamber',
+        src: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'dining',
+        label: 'Fine Dining',
+        caption: 'Candlelit Royal Tasting Experience at Sheesh Mahal',
+        src: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'pools',
+        label: 'Infinity Pools',
+        caption: 'Twilight Reflections Along the Palace Promenade',
+        src: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'architecture',
+        label: 'Architecture & Courtyards',
+        caption: 'Hand-Carved Marble Pavilion & Courtyard',
+        src: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'villas',
+        label: 'Villas & Suites',
+        caption: 'Private Pool Villa Sunset Terrace',
+        src: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85'
+      },
+      {
+        category: 'dining',
+        label: 'Fine Dining',
+        caption: 'Artisanal Cocktails & Champagne at The Amber Verandah',
+        src: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=85'
+      }
+    ];
+
+    let selectedVillaId = VILLAS[0].id;
+    let activeVillaFilter = 'all';
+    let activeGalleryFilter = 'all';
+    let filteredGalleryItems = [...GALLERY_ITEMS];
+    let currentLightboxIndex = 0;
+
+    // Currency Formatting Helper
+    function formatMoney(amountINR) {
+      if (currentCurrency === 'INR') {
+        return '₹' + Math.round(amountINR).toLocaleString('en-IN');
+      } else {
+        const usd = Math.round(amountINR / USD_RATE);
+        return '$' + usd.toLocaleString('en-US');
+      }
+    }
+
+    // Set Global Currency (INR / USD)
+    function setCurrency(currency) {
+      currentCurrency = currency;
+      const btnINR = document.getElementById('btnINR');
+      const btnUSD = document.getElementById('btnUSD');
+
+      if (currency === 'INR') {
+        btnINR.className = 'px-2.5 py-1 rounded-full font-medium transition-all bg-gold text-obsidian';
+        btnUSD.className = 'px-2.5 py-1 rounded-full font-medium transition-all text-ivory/80 hover:text-ivory';
+      } else {
+        btnUSD.className = 'px-2.5 py-1 rounded-full font-medium transition-all bg-gold text-obsidian';
+        btnINR.className = 'px-2.5 py-1 rounded-full font-medium transition-all text-ivory/80 hover:text-ivory';
+      }
+
+      renderVillas(activeVillaFilter);
+      updateStaticPrices();
+      populateDrawerVillaSelect();
+      recalculateBooking();
+    }
+
+    function updateStaticPrices() {
+      document.querySelectorAll('.spa-price, .addon-price').forEach(el => {
+        const inr = Number(el.getAttribute('data-inr'));
+        el.textContent = formatMoney(inr);
+      });
+    }
+
+    // Initialize Default Dates (Tomorrow + 3 Nights)
+    function initDefaultDates() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const checkout = new Date(tomorrow);
+      checkout.setDate(checkout.getDate() + 3);
+
+      const fmt = d => d.toISOString().split('T')[0];
+      document.getElementById('heroCheckIn').value = fmt(tomorrow);
+      document.getElementById('heroCheckOut').value = fmt(checkout);
+      document.getElementById('drawerCheckIn').value = fmt(tomorrow);
+      document.getElementById('drawerCheckOut').value = fmt(checkout);
+      document.getElementById('diningDate').value = fmt(tomorrow);
+    }
+
+    function syncDatesFromHero() {
+      document.getElementById('drawerCheckIn').value = document.getElementById('heroCheckIn').value;
+      document.getElementById('drawerCheckOut').value = document.getElementById('heroCheckOut').value;
+      recalculateBooking();
+    }
+
+    function syncGuestsFromHero() {
+      document.getElementById('drawerGuests').value = document.getElementById('heroGuests').value;
+    }
+
+    function handleHeroSearch() {
+      syncDatesFromHero();
+      syncGuestsFromHero();
+      const cat = document.getElementById('heroCategory').value;
+      filterVillas(cat);
+      document.getElementById('villas').scrollIntoView({ behavior: 'smooth' });
+      showToast('Availability Updated', 'Showing royal sanctuaries tailored to your dates.');
+    }
+
+    // Render Villa Cards
+    function renderVillas(filter = 'all') {
+      activeVillaFilter = filter;
+      const grid = document.getElementById('villasGrid');
+      const list = filter === 'all' ? VILLAS : VILLAS.filter(v => v.category === filter);
+
+      grid.innerHTML = list.map(villa => `
+        <article class="bg-champagne/75 rounded-2xl overflow-hidden border border-gold/25 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
+          <div>
+            <div class="relative h-64 overflow-hidden bg-obsidian">
+              <img
+                src="${villa.images[0]}"
+                onerror="this.onerror=null;this.src='${villa.fallback}';"
+                alt="${villa.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <span class="absolute top-4 left-4 bg-obsidian/85 backdrop-blur-md text-gold text-[10px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-gold/40">
+                ${villa.badge}
+              </span>
+            </div>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-emeraldRoyal font-semibold">
+                <span>${villa.area}</span>
+                <span>${villa.guests}</span>
+              </div>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-obsidian mt-2 leading-snug">
+                ${villa.name}
+              </h3>
+              <p class="text-xs text-obsidian/75 mt-2.5 line-clamp-2 leading-relaxed">
+                ${villa.description}
+              </p>
+
+              <!-- Amenities Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${villa.amenities.map(a => `
+                  <span class="text-[10px] bg-ivory text-obsidian/80 px-2.5 py-1 rounded-full border border-gold/25">
+                    ${a}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-3 border-t border-gold/20">
+            <div class="flex items-baseline justify-between mb-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-obsidian/60">From</span>
+                <span class="font-editorial text-2xl font-bold text-obsidian">${formatMoney(villa.rateINR)}</span>
+                <span class="text-xs text-obsidian/65">/ night</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="openVillaModal('${villa.id}')" class="py-2.5 px-3 rounded-xl border border-obsidian/30 hover:border-obsidian text-obsidian text-[11px] uppercase tracking-wider font-semibold transition-colors">
+                Explore Villa
+              </button>
+              <button onclick="selectVillaAndBook('${villa.id}')" class="py-2.5 px-3 rounded-xl bg-obsidian hover:bg-emeraldRoyal text-gold text-[11px] uppercase tracking-wider font-semibold transition-colors">
+                Book Villa
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterVillas(category) {
+      document.querySelectorAll('.villa-pill').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = 'villa-pill px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-obsidian text-gold border border-obsidian';
+        } else {
+          btn.className = 'villa-pill px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-champagne text-obsidian/80 hover:border-gold border border-gold/25';
+        }
+      });
+      renderVillas(category);
+    }
+
+    // Villa Detail Modal Logic
+    function openVillaModal(villaId) {
+      const villa = VILLAS.find(v => v.id === villaId);
+      if (!villa) return;
+
+      document.getElementById('modalMainImg').src = villa.images[0];
+      document.getElementById('modalMainImg').onerror = function() { this.src = villa.fallback; };
+      document.getElementById('modalBadge').textContent = villa.badge;
+      document.getElementById('modalTitle').textContent = villa.name;
+      document.getElementById('modalSpecs').textContent = `${villa.area}  •  ${villa.guests}  •  24-Hour Royal Butler`;
+      document.getElementById('modalPrice').textContent = `${formatMoney(villa.rateINR)} / night`;
+      document.getElementById('modalDesc').textContent = villa.description;
+
+      document.getElementById('modalHighlights').innerHTML = villa.highlights.map(h => `<li>&#10022; ${h}</li>`).join('');
+      document.getElementById('modalInclusions').innerHTML = villa.inclusions.map(i => `<li>&#10003; ${i}</li>`).join('');
+
+      // Photo switcher thumbnails
+      document.getElementById('modalThumbs').innerHTML = villa.images.map((imgUrl, idx) => `
+        <button onclick="switchModalPhoto('${imgUrl}')" class="w-16 h-12 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-gold' : 'border-ivory/50'} shrink-0 hover:border-gold transition-all">
+          <img src="${imgUrl}" onerror="this.src='${villa.fallback}'" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      document.getElementById('modalBookBtn').onclick = () => {
+        closeVillaModal();
+        selectVillaAndBook(villa.id);
+      };
+
+      document.getElementById('villaModal').classList.remove('hidden');
+    }
+
+    function switchModalPhoto(url) {
+      document.getElementById('modalMainImg').src = url;
+    }
+
+    function closeVillaModal() {
+      document.getElementById('villaModal').classList.add('hidden');
+    }
+
+    // Dining Modal Logic
+    function openDiningModal(venueName) {
+      if (venueName) {
+        document.getElementById('diningVenueSelect').value = venueName;
+      }
+      document.getElementById('diningModal').classList.remove('hidden');
+    }
+
+    function closeDiningModal() {
+      document.getElementById('diningModal').classList.add('hidden');
+    }
+
+    function submitDiningForm(e) {
+      e.preventDefault();
+      const venue = document.getElementById('diningVenueSelect').value;
+      const date = document.getElementById('diningDate').value;
+      const time = document.getElementById('diningTime').value;
+      const name = document.getElementById('diningGuestName').value;
+      closeDiningModal();
+      showToast('Table Reserved', `${venue} confirmed for ${name} on ${date} at ${time}.`);
+    }
+
+    // Jiva Spa Ritual Direct Booking
+    function bookSpaRitual(ritualName, priceINR) {
+      document.getElementById('addonCouplesSpa').checked = true;
+      recalculateBooking();
+      openReservationDrawer();
+      showToast('Spa Ritual Selected', `${ritualName} (${formatMoney(priceINR)}) added to your Royal Concierge itinerary.`);
+    }
+
+    // Gallery & Lightbox Logic
+    function renderGallery(filter = 'all') {
+      activeGalleryFilter = filter;
+      filteredGalleryItems = filter === 'all'
+        ? [...GALLERY_ITEMS]
+        : GALLERY_ITEMS.filter(item => item.category === filter);
+
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = filteredGalleryItems.map((item, idx) => `
+        <div onclick="openLightbox(${idx})" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer border border-gold/25 bg-obsidian shadow-sm">
+          <img
+            src="${item.src}"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85';"
+            alt="${item.caption}"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-ivory">
+            <span class="block text-[9px] uppercase tracking-[0.22em] text-gold">${item.label}</span>
+            <p class="font-editorial text-lg leading-snug mt-0.5">${item.caption}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(filter) {
+      document.querySelectorAll('.gal-pill').forEach(btn => {
+        if (btn.getAttribute('data-gfilter') === filter) {
+          btn.className = 'gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-obsidian text-gold border border-obsidian';
+        } else {
+          btn.className = 'gal-pill px-4 py-2 rounded-full text-xs uppercase tracking-widest bg-champagne text-obsidian/80 border border-gold/25';
+        }
+      });
+      renderGallery(filter);
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxView();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function updateLightboxView() {
+      const item = filteredGalleryItems[currentLightboxIndex];
+      if (!item) return;
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxCategory').textContent = item.label;
+    }
+
+    function navigateLightbox(step) {
+      currentLightboxIndex = (currentLightboxIndex + step + filteredGalleryItems.length) % filteredGalleryItems.length;
+      updateLightboxView();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    // Slide-Over Reservation Drawer Logic
+    function populateDrawerVillaSelect() {
+      const select = document.getElementById('drawerVillaSelect');
+      select.innerHTML = VILLAS.map(v => `
+        <option value="${v.id}" ${v.id === selectedVillaId ? 'selected' : ''}>
+          ${v.name} (${formatMoney(v.rateINR)}/night)
+        </option>
+      `).join('');
+    }
+
+    function selectVillaAndBook(villaId) {
+      selectedVillaId = villaId;
+      populateDrawerVillaSelect();
+      recalculateBooking();
+      openReservationDrawer();
+    }
+
+    function changeDrawerVilla(villaId) {
+      selectedVillaId = villaId;
+      recalculateBooking();
+    }
+
+    function openReservationDrawer() {
+      resetBookingForm();
+      recalculateBooking();
+      document.getElementById('reservationDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('reservationDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeReservationDrawer() {
+      document.getElementById('reservationDrawer').classList.add('translate-x-full');
+      document.getElementById('reservationDrawerBackdrop').classList.add('hidden');
+    }
+
+    function recalculateBooking() {
+      const villa = VILLAS.find(v => v.id === selectedVillaId) || VILLAS[0];
+      document.getElementById('drawerVillaImg').src = villa.images[0];
+      document.getElementById('drawerVillaName').textContent = villa.name;
+      document.getElementById('drawerVillaRate').textContent = `${formatMoney(villa.rateINR)} per night  •  ${villa.area}`;
+
+      const checkInVal = document.getElementById('drawerCheckIn').value;
+      const checkOutVal = document.getElementById('drawerCheckOut').value;
+      let nights = 3;
+
+      if (checkInVal && checkOutVal) {
+        const d1 = new Date(checkInVal);
+        const d2 = new Date(checkOutVal);
+        const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+        nights = diff > 0 ? diff : 1;
+      }
+
+      document.getElementById('drawerNightsText').textContent = `${nights} ${nights === 1 ? 'Night' : 'Nights'}`;
+
+      const villaSubtotalINR = villa.rateINR * nights;
+      let addonsINR = 0;
+      if (document.getElementById('addonRollsRoyce').checked) addonsINR += 25000;
+      if (document.getElementById('addonCouplesSpa').checked) addonsINR += 34000;
+      if (document.getElementById('addonCourtyardDinner').checked) addonsINR += 28000;
+
+      const taxesINR = Math.round((villaSubtotalINR + addonsINR) * 0.18);
+      const grandTotalINR = villaSubtotalINR + addonsINR + taxesINR;
+
+      document.getElementById('summaryVillaLine').textContent = `${villa.name} (${nights} ${nights === 1 ? 'Night' : 'Nights'})`;
+      document.getElementById('summaryVillaTotal').textContent = formatMoney(villaSubtotalINR);
+      document.getElementById('summaryAddonsTotal').textContent = formatMoney(addonsINR);
+      document.getElementById('summaryTaxTotal').textContent = formatMoney(taxesINR);
+      document.getElementById('summaryGrandTotal').textContent = formatMoney(grandTotalINR);
+    }
+
+    function confirmReservation(e) {
+      e.preventDefault();
+      const villa = VILLAS.find(v => v.id === selectedVillaId) || VILLAS[0];
+      const name = document.getElementById('guestFullName').value;
+      const checkIn = document.getElementById('drawerCheckIn').value;
+      const checkOut = document.getElementById('drawerCheckOut').value;
+      const grandTotalText = document.getElementById('summaryGrandTotal').textContent;
+
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const code = `TAJ-RES-2026-${randomDigits}`;
+
+      document.getElementById('confirmationCode').textContent = code;
+      document.getElementById('confirmationSummary').textContent =
+        `Thank you, ${name}. Your reservation for ${villa.name} (${checkIn} to ${checkOut}) totaling ${grandTotalText} has been registered with our Royal Concierge.`;
+
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('bookingConfirmation').classList.remove('hidden');
+      showToast('Reservation Confirmed', `Reference ${code} issued.`);
+    }
+
+    function resetBookingForm() {
+      document.getElementById('bookingForm').classList.remove('hidden');
+      document.getElementById('bookingConfirmation').classList.add('hidden');
+    }
+
+    // Newsletter & Toast Helpers
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to The Royal Dispatch', 'You are now subscribed to private palace invitations.');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(title, message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    // Subtle Scroll Reveal Observer
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // Keyboard Escape Support for Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeVillaModal();
+        closeDiningModal();
+        closeLightbox();
+        closeReservationDrawer();
+      } else if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initDefaultDates();
+      renderVillas('all');
+      renderGallery('all');
+      populateDrawerVillaSelect();
+      updateStaticPrices();
+      recalculateBooking();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
